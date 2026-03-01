@@ -124,7 +124,7 @@ class MetricsCollector:
         """
 
         station_list = []
-        url = 'http://wis2box-api:80/oapi/collections/stations/items?f=json'
+        url = os.environ.get('WIS2BOX_DOCKER_API_URL') + '/collections/stations/items?f=json'
         station_list_found = False
         while station_list_found is False:
             try:
