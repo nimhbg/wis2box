@@ -89,7 +89,10 @@ def is_resource_open(path: str) -> bool:
 
     :returns: `bool` of result
     """
-    headers = {'X-Original-URI': path}
+    headers = {
+        'X-Original-URI': path,
+        'X-Api-Http-Method': 'HEAD',
+    }
 
     r = requests.get(f'{AUTH_URL}/authorize', headers=headers)
 
@@ -108,6 +111,7 @@ def is_token_authorized(path: str, token: str) -> bool:
     headers = {
         'X-Original-URI': path,
         'Authorization': f'Bearer {token}',
+        'X-Api-Http-Method': 'HEAD',
     }
     r = requests.get(f'{AUTH_URL}/authorize', headers=headers)
     return r.ok
